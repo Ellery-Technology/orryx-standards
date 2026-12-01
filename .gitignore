@@ -79,7 +79,7 @@ bedrock-*-keys*
 
 # Anti-pattern: failed shell-expansion filenames
 *$(date*
-*${date*
+*$[{]date*
 
 # OS artefacts (Windows)
 NUL

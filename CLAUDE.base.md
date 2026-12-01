@@ -19,7 +19,7 @@
 ```markdown
 # {Repository} — Claude execution protocol
 
-> **Canonical source:** [CLAUDE.base.md in orryx-standards](https://github.com/alexmclaren/orryx-standards/blob/main/CLAUDE.base.md)
+> **Canonical source:** [CLAUDE.base.md in orryx-standards](https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md)
 > Read that first for the shared Claude execution protocol.
 
 ## {Repository}-specific overrides
@@ -996,7 +996,7 @@ Individual repositories add their overrides in their own CLAUDE.md:
 
 ---
 
-**Canonical Source:** https://github.com/alexmclaren/orryx-standards/blob/main/CLAUDE.base.md
+**Canonical Source:** https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md
 **Maintained by:** Orryx Governance Team
 **Status:** ✅ Production Ready
 **Next Review:** 2026-06-18 (30 days)
