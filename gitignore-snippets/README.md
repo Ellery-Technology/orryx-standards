@@ -30,4 +30,5 @@ To re-sync: run `D:\orryx-audit\tmp\wave0-gitignore.ps1` (idempotent — skips r
 
 ## History
 
+- **2026-12-02:** Escape the literal opening brace in the failed-shell-expansion filename pattern using a character class. Git still ignores the same filenames, and ripgrep can parse the shared snippet. This source correction does not propagate changes to downstream repositories.
 - **2026-05-12 (Wave 0):** Initial snippet covering secrets, terraform state, cloud access keys, certs, failed-shell-expansion patterns, Windows OS artefacts.

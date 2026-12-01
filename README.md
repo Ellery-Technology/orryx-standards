@@ -48,7 +48,7 @@ Add orryx-standards as a submodule to your product repo:
 
 ```bash
 cd /path/to/your/product
-git submodule add https://github.com/alexmclaren/orryx-standards.git .orryx-standards
+git submodule add https://github.com/Ellery-Technology/orryx-standards.git .orryx-standards
 git submodule update --init --recursive
 ```
 
@@ -125,7 +125,7 @@ All products MUST pass before deployment:
 
 ```hcl
 module "api_service" {
-  source = "github.com/alexmclaren/orryx-standards//terraform/modules/aws-ecs-service"
+  source = "github.com/Ellery-Technology/orryx-standards//terraform/modules/aws-ecs-service"
 
   service_name       = "pillarworks-api"
   environment        = "production"
@@ -157,7 +157,7 @@ module "api_service" {
 
 ```hcl
 module "database" {
-  source = "github.com/alexmclaren/orryx-standards//terraform/modules/aws-rds-postgres"
+  source = "github.com/Ellery-Technology/orryx-standards//terraform/modules/aws-rds-postgres"
 
   db_name                = "pillarworks"
   environment            = "production"
@@ -198,7 +198,7 @@ This repository is the source of truth. All products MUST sync weekly via:
 ## Support
 
 Questions or clarifications?
-- **Issues**: github.com/alexmclaren/orryx-standards/issues
+- **Issues**: github.com/Ellery-Technology/orryx-standards/issues
 - **Email**: engineering@orryx.dev
 
 ---
