@@ -5,6 +5,10 @@
 
 ---
 
+## Language decision
+
+Use the [review form](https://github.com/Ellery-Technology/orryx-standards/blob/main/templates/LANGUAGE_REVIEW.md) to record the owner, constraint, selected runtime, reason and revisit trigger. Link the completed decision in the product roadmap. Record any Rust exception separately. Rattle remains research-only.
+
 ## Backend
 
 ### Language & Runtime

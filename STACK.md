@@ -1,8 +1,8 @@
 # STACK.md — Orryx Group Canonical Technology Stack
 
-**Version:** 1.0.0 (RATIFIED — both blocking ADRs closed)
-**Drafted:** 2026-06-10 · **Ratified:** 2026-06-10
-**Status:** Ratified. The Orryx product factory templates this stack; new products MUST conform or register a divergence with a convergence trigger. Both prior blockers are closed: ADR-STACK-001 (ECS Fargate canonical) and ADR-STACK-002 (engagement-delivery model).
+**Version:** 1.1.0 · 2026-12-19 · [REQUIRES HUMAN REVIEW]
+**Baseline:** 1.0.0 ratified 2026-06-10. ADR-STACK-001 and ADR-STACK-002 remain in force.
+**Status:** The language amendment in ADR-STACK-003 takes effect on human acceptance and merge. Products must follow the applicable standard or register an exception with a convergence trigger.
 **Authority:** Single source of truth for Orryx Group stack choices. Referenced from [CLAUDE.base.md](CLAUDE.base.md). Backed by ADRs in `decisions/`.
 
 > **✅ ADR-STACK-001 — ECS vs EKS (RESOLVED):** **ECS Fargate canonical.** The W0.3 investigation (git + live AWS) found the Pillarworks "EKS" was an undocumented out-of-band pivot, not a decision — EKS cluster stood up 2026-04-29 with zero commits, discovered 3 weeks later via kubectl recon; no workload needs Kubernetes. Pillarworks migrates EKS→ECS. The "147-day production EKS" counter-evidence dissolved on inspection.
@@ -43,6 +43,18 @@
 
 ---
 
+## Language review
+
+For every new service, major component change, product restart or recurring performance incident, record the choice in the owning design or roadmap. Review existing code at the next such event. A brief keep decision with a reason and revisit trigger is sufficient when the current stack meets the need. Routine fixes need no extra paperwork.
+
+| Choice | When it fits | Evidence required |
+|---|---|---|
+| Existing stack | Python/FastAPI for services, TypeScript/React for web, existing supported runtimes for established components | Identify the constraint and decision owner. Optimise the current path or reuse a maintained tool first. |
+| Rust component | A measured bottleneck or specific deployment constraint behind a bounded interface | Meet the [admission and rollback criteria](decisions/ADR-STACK-003-language-review.md#rust-admission) before shipping. A tool implemented in Rust does not by itself introduce a new product runtime. |
+| Rattle | Isolated, time-limited proof research on trusted, synthetic examples | Record the precise claim, assumptions and independent reproduction. Keep the compiler, inputs and outputs outside product code, regular CI, release decisions and untrusted-code verification. |
+
+Use the [decision form](templates/LANGUAGE_REVIEW.md) in the product's existing record. Shared guidance cannot relax stricter product, privacy or safety gates.
+
 ## Divergence Register
 
 Existing products predate ratification. Each divergence has a rationale and a **convergence trigger** (not just a passive review date — see objection from adversarial review: "opportunistic + no forced change = permanent two-stack reality, which defeats the one-stack goal").
@@ -60,10 +72,13 @@ Existing products predate ratification. Each divergence has a rationale and a **
 2. There is **no open "it's faster right now" escape hatch.** Client time pressure may justify a divergence, but it still needs a convergence trigger recorded here — otherwise consulting (inherently time-pressured) would legalize permanent divergence on every engagement.
 3. n8n/airflow may NOT sit on a product's critical path. Temporal (above the complexity threshold) or Postgres-queue (below it) there.
 4. Next.js requires a stated SSR/SEO need; default is Vite.
+5. Register a production Rust exception with a non-sensitive reference, rationale, accountable role and concrete return condition. Keep private evidence with the product. An experiment grants no production exception. Rattle deployment would require a new stack decision.
 
 ---
 
 ## Decision Records
+
+- [ADR-STACK-003 · Component language selection and proof research](decisions/ADR-STACK-003-language-review.md)
 
 Each canonical choice is (or will be) an ADR in `orryx-standards/decisions/` or the relevant repo's ADR folder:
 

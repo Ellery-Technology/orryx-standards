@@ -1,7 +1,7 @@
 # AGENTS.md - Agent Behavior Rules for Orryx Ecosystem
 
-**Version**: 1.0.0
-**Last Updated**: 2026-04-27
+**Version**: 1.1.0
+**Last Updated**: 2026-12-19
 **Applies To**: All Orryx products and Claude agents
 
 ---
@@ -43,6 +43,7 @@ Agents operating across Orryx products MUST:
 - Present multiple options when ambiguous
 - Document trade-offs
 - Reference existing patterns from orryx-knowledge
+- For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
 
 ### Execution Agents
 **Purpose**: Implement approved plans
@@ -58,6 +59,7 @@ Agents operating across Orryx products MUST:
 
 **Rules**:
 - Check against orryx-standards
+- For a language change, verify the product decision, full-path comparison, parity, named maintainer, independent review and tested fallback. Reject Rattle dependencies in product code, ordinary CI or release decisions.
 - Verify orryx-governance compliance
 - Flag security issues immediately
 - No rubber-stamping (genuine review required)

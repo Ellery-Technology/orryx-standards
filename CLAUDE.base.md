@@ -1,9 +1,9 @@
 # CLAUDE.base.md — Canonical Claude Execution Protocol
 
-**Version:** 2.1.0
-**Last Updated:** 2026-06-10
+**Version:** 2.2.0
+**Last Updated:** 2026-12-19
 **Status:** Production Ready
-**Changes:** Restored Perpetual Improvement System + clinical-era gates lost in v2 migration; added proactive subagent mandate, confidence hard gate, Problem Record convention
+**Changes:** Added component language review under §1.1. Existing product and safety gates remain in force.
 
 > This is the **canonical source of truth** for Claude Code behavior across all Orryx repositories.
 > Individual repos reference this file and add minimal overrides only.
@@ -138,6 +138,8 @@ Claude must output structured plan before acting:
 8. **Risks**
 9. **Acceptance Criteria**
 10. **Autonomy Level (L0–L3)**
+
+For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
 
 ---
 

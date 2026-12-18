@@ -1,6 +1,8 @@
 # Orryx Standards
 
-**Version 1.0.0 Governance Layer**
+**Governance layer · Stack 1.1.0 under review**
+
+[Language review](STACK.md#language-review) applies to new services, major changes, product restarts and recurring performance incidents. Use the [decision form](templates/LANGUAGE_REVIEW.md) in the owning project. [ADR-STACK-003](decisions/ADR-STACK-003-language-review.md) explains how to evaluate a Rust component and keep Rattle experiments separate.
 
 This repository contains the master standards, templates, and modules for the Orryx AI-native operating system.
 
@@ -61,7 +63,7 @@ Copy templates manually and sync weekly.
 All products MUST:
 1. **Follow CLAUDE.md** execution protocol
 2. **Follow AGENTS.md** agent behavior rules
-3. **Use Python 3.11+** for backend
+3. **Use Python 3.11+** by default for backend services and register approved component exceptions under [STACK.md](STACK.md#divergence-register)
 4. **Use React 18 + TypeScript 5** for frontend
 5. **Use PostgreSQL 15.10** for database
 6. **Use Terraform modules** for AWS infrastructure

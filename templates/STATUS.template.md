@@ -6,6 +6,10 @@
 
 ---
 
+## Language review
+
+For a qualifying change, link the product decision and give its owner, next trigger and current outcome. Choose keep, profile, trial, adopt or revert. Track any proof experiment separately from shipping work.
+
 ## Current Sprint
 
 **Sprint:** {SPRINT_NAME} (Week {WEEK_NUMBER})

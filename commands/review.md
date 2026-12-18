@@ -22,6 +22,7 @@ $ARGUMENTS  (default: the current uncommitted diff / current branch)
    0 high/critical, secrets 0 leaks.
 4. Respect §7 boundaries — flag clinical/compliance/privacy/production-data
    changes as `[REQUIRES HUMAN REVIEW]`.
+5. For changes to language or runtime, check [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Require a product decision and rollback evidence for Rust. Keep Rattle outside production code and ordinary CI.
 
 For a deeper, multi-persona pass prefer the `ce-code-review` skill (or `/code-review`).
 This command is the always-available baseline review every repo can run.

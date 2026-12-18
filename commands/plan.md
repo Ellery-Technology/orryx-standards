@@ -20,6 +20,7 @@ $ARGUMENTS
 4. **Gaps Identified**
 5. **Approach Options** (if more than one is viable)
 6. **Chosen Approach**
+   For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
 7. **Step-by-Step Execution Plan**
 8. **Risks**
 9. **Acceptance Criteria** — how DONE is proven and verified (§0.3)
