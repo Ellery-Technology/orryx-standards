@@ -25,8 +25,8 @@ If no task is given above, ask the user for one before looping. Do not invent a 
 
 3. **After every iteration, evaluate the §1.3.1 stop conditions in order.** The
    first match stops the loop:
-   - DONE proven (all criteria met + verified) → **exit success**
-   - Confidence ≥ 0.85 and §5 gates pass → **exit success**
+   - DONE proven (criteria, applicable gates and approvals verified for the stated scope) → **exit success**
+   - Confidence ≥ 0.85 and §5 gates pass but required verification or approval remains unavailable → **exit, escalate**
    - Max iterations reached (default **5**, or the `--max N` you were given) → **exit, escalate**
    - No-progress (2 consecutive iterations with no meaningful delta) → **exit, escalate**
    - Blocked / `[REQUIRES HUMAN REVIEW]` boundary → **exit, escalate**
@@ -44,6 +44,6 @@ If no task is given above, ask the user for one before looping. Do not invent a 
 
 - Never advance the iteration counter without a genuine attempt.
 - Never declare "converged" from an iteration you did not actually verify.
-- Confidence < 0.85 with iterations left → keep looping. At the cap → escalate, do **not** ship.
+- Confidence below 0.85 on a critical path requires immediate human review per §20.1. Otherwise iterate within the cap and escalate if still uncertain.
 - Respect §7 human-review boundaries: clinical/compliance/privacy/production-data work
   exits to the human, it does not auto-loop to completion.

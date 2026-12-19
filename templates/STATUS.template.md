@@ -6,6 +6,14 @@
 
 ---
 
+## Requirements and swarms
+
+Link the [delivery record](https://github.com/Ellery-Technology/orryx-standards/blob/main/templates/DELIVERY_REVIEW.md) for each active requirement. Show which specifications can proceed, which are blocked, who owns each change and what evidence closes it. Calendar fields below are optional reporting context.
+
+## Language review
+
+For a qualifying change, link the product decision and give its owner, next trigger and current outcome. Choose keep, profile, trial, adopt or revert. Track any proof experiment separately from shipping work.
+
 ## Current Sprint
 
 **Sprint:** {SPRINT_NAME} (Week {WEEK_NUMBER})

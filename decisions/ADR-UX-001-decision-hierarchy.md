@@ -3,6 +3,8 @@
 **Status:** Accepted (declared by Alex, 2026-07-21)
 **Applies to:** Every Orryx venture — Pillarworks, Triora, Orryx products, and all future ventures.
 
+> **Proposed clarification · [REQUIRES HUMAN REVIEW]** — The following revisions to rules 3–6 take effect with [ADR-STACK-004](ADR-STACK-004-ai-delivery.md). Existing limits on permission, privacy, human approval and retention continue to apply.
+
 ## Principle
 
 > Every unnecessary human action is a product failure.
@@ -24,10 +26,10 @@ The design goal is to push as many interactions as possible toward **Levels 0–
 
 1. **Every new interaction must state its level.** Specs, PRs, and design reviews classify each human touchpoint (click, read, type, decide, configure, confirm, search, navigate, wait, remember) with a level and a one-line justification for why it can't be one level lower.
 2. **Level 5 requires justification.** Manual work ships only with a written reason it is genuinely unavoidable, and a note on what would move it down (more data, higher confidence, org memory).
-3. **Confidence moves levels.** High-confidence AI output auto-applies (L0/L1) with undo; medium confidence recommends (L2); low confidence ranks options (L3). Thresholds are per-feature and calibrated, not guessed.
-4. **Memory moves levels.** Anything the user has answered once — preference, rate, template, config — is remembered forever and never asked again (org memory > project history > defaults > ask).
-5. **L2/L3 card contract.** When a human decision remains, present it as a card, never a form: Recommended option ⭐, why, confidence %, expected impact/risk, alternatives, one-click approve / reject / edit.
-6. **Reversibility is the license for autonomy.** L0/L1 actions must be undoable or reviewable after the fact; irreversible or outward-facing actions cap at L2 (explicit approval).
+3. **Confidence informs presentation.** Calibrate thresholds for each feature. Apply them only within the permissions and review level already granted. High confidence cannot authorise an action.
+4. **Memory has a scope.** Reuse current preferences only for an authorised purpose, tenant and retention period. Respect revocation and corrections. Ask again when evidence is stale or missing.
+5. **L2/L3 card contract.** Show the recommendation, sources, basis for confidence, expected impact, uncertainty, alternatives and approval, rejection or edit controls. An edit requires a fresh decision.
+6. **Reversibility limits autonomy.** Require known recovery for L0/L1. Irreversible or outward-facing actions cap at L2 and require explicit human approval bound to the exact action. A stricter local rule always applies.
 
 ## Consequences
 

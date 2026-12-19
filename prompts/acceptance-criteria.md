@@ -1,4 +1,4 @@
-<!-- fragment: acceptance-criteria | canonical: CLAUDE.base.md §0.3, §12 -->
+<!-- fragment: acceptance-criteria | canonical: CLAUDE.base.md §0.3, §15 -->
 
 **Define DONE before starting (acceptance criteria).**
 
@@ -9,6 +9,6 @@ State, concretely and verifiably:
   criterion.
 - **Success metrics**, if any.
 
-A task is complete (§12) ONLY when: every criterion is met; tests pass; it is
+A task is complete (§15) ONLY when: every criterion is met; tests pass; it is
 verified against the real system; nothing rests on a mocked assumption;
 documentation is updated; and it is production-ready or clearly labelled otherwise.

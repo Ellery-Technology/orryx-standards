@@ -1,9 +1,9 @@
 # CLAUDE.base.md — Canonical Claude Execution Protocol
 
-**Version:** 2.1.0
-**Last Updated:** 2026-06-10
-**Status:** Production Ready
-**Changes:** Restored Perpetual Improvement System + clinical-era gates lost in v2 migration; added proactive subagent mandate, confidence hard gate, Problem Record convention
+**Version:** 2.3.0
+**Last Updated:** 2026-12-19
+**Status:** Proposed amendment · [REQUIRES HUMAN REVIEW]
+**Changes:** Added language review, parallel delivery requirements and evidence checks for AI changes. Existing human approvals still apply.
 
 > This is the **canonical source of truth** for Claude Code behavior across all Orryx repositories.
 > Individual repos reference this file and add minimal overrides only.
@@ -19,7 +19,7 @@
 ```markdown
 # {Repository} — Claude execution protocol
 
-> **Canonical source:** [CLAUDE.base.md in orryx-standards](https://github.com/alexmclaren/orryx-standards/blob/main/CLAUDE.base.md)
+> **Canonical source:** [CLAUDE.base.md in orryx-standards](https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md)
 > Read that first for the shared Claude execution protocol.
 
 ## {Repository}-specific overrides
@@ -139,6 +139,8 @@ Claude must output structured plan before acting:
 9. **Acceptance Criteria**
 10. **Autonomy Level (L0–L3)**
 
+For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
+
 ---
 
 ## 1.2 EXECUTION MODE
@@ -184,8 +186,8 @@ every iteration, in order; the FIRST one that matches stops the loop:
 
 | # | Condition | Action on match |
 |---|---|---|
-| 1 | **DONE proven** — every acceptance criterion (§0.3) is met AND verified against the real system (§0.4), not assumed. | **Exit: success.** Emit the §10.2 end-of-session summary. |
-| 2 | **Confidence gate** — §3 self-correction score ≥ **0.85** AND checks (§5 gates) pass. | **Exit: success.** |
+| 1 | **DONE proven** — acceptance criteria, applicable quality gates and required approvals are evidenced for the stated scope (§§0.3–0.4, 5, 7, 20). | **Exit: success.** Emit the §10.2 end-of-session summary. |
+| 2 | **Missing evidence** — confidence reaches 0.85 and §5 passes but required verification or approval remains unavailable. | **Exit: escalate** the blocked item with partial evidence. A self-assessment cannot establish completion. |
 | 3 | **Max iterations** — iteration count reaches the cap (**default 5**; overridable per invocation, never silently). | **Exit: escalate.** State what remains and why the cap was hit. |
 | 4 | **No-progress detector** — two consecutive iterations produce no meaningful delta (no new passing test, no diff that changes behavior, same failure signature). | **Exit: escalate.** A loop that isn't converging is burning tokens; stop and report the stuck state, do NOT keep spinning. |
 | 5 | **Blocked** (§13) — external dependency, missing secret/credential, or a `[REQUIRES HUMAN REVIEW]` (§7) boundary is hit. | **Exit: escalate** with the specific blocker and any partial progress. |
@@ -193,14 +195,16 @@ every iteration, in order; the FIRST one that matches stops the loop:
 **Discipline (mirrors the routine-fleet `INPUT_FRESHNESS_GATE`):**
 - Never advance the iteration counter without a real attempt; never claim
   "converged" from an iteration you didn't actually verify.
-- An escalation exit (3/4/5) is a **success of the harness**, not a failure —
-  surfacing a stuck/blocked state early is the entire point of the bound.
-- Confidence < 0.85 with iterations remaining → keep looping (condition 2 not
-  yet met). Confidence < 0.85 at the cap → escalate (condition 3), do not ship.
+- For escalation exits (2/3/4/5), show the blocked requirement and evidence.
+  Continue independent authorised work.
+- For critical paths, apply §20 first. For other work, iterate within the cap
+  when confidence is below 0.85, then escalate if still uncertain.
 
 ---
 
 ## 1.4 PARALLELISM & SWARMING
+
+Map each requirement to a specification, owner, write scope, test and independent reviewer in the [delivery record](https://github.com/Ellery-Technology/orryx-standards/blob/main/templates/DELIVERY_REVIEW.md). Run swarms when authorised inputs are ready. A blocked dependency pauses only the work that needs it.
 
 Claude should:
 
@@ -267,6 +271,7 @@ Before submitting:
 | Coverage | >80% |
 | Security | 0 high/critical |
 | Secrets | 0 leaks |
+| Changed AI behaviour | Verify [AI acceptance checks](https://github.com/Ellery-Technology/orryx-standards/blob/main/decisions/ADR-STACK-004-ai-delivery.md#executable-acceptance), independent review and tested recovery before release |
 
 ---
 
@@ -649,6 +654,7 @@ Treat recalled entries as advisory — verify against current disk/git before ac
 - One canonical home per fact — link to it, never copy it into a second surface.
 - Convert relative dates to absolute (ISO) in anything durable.
 - Never write secret values into memory, reports, or prompts.
+- Record only approved learning within its purpose and retention limits. Use a scoped reference instead of copying restricted content. Verify separate rights before reusing feedback for evaluation or training.
 - A learning that exists only in the conversation transcript is a leak, not a learning.
 
 ---
@@ -872,8 +878,8 @@ Score 0.0–1.0 before finalizing any critical-path change:
 
 | Score | Meaning | Action |
 |-------|---------|--------|
-| ≥ 0.85 | Sufficient confidence | Proceed autonomously |
-| 0.50–0.84 | Uncertain | Iterate (max 3 loops); escalate if still < 0.85 |
+| ≥ 0.85 | Sufficient confidence | Continue only within existing permissions. Preserve all human review gates. |
+| 0.50–0.84 | Uncertain | Stop critical work for human review under §20.1. |
 | < 0.50 | Low confidence | **MANDATORY** human escalation; tag `[REQUIRES HUMAN REVIEW]` |
 
 ## 20.3 Escalation Format
@@ -967,6 +973,7 @@ Individual repositories add their overrides in their own CLAUDE.md:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.3.0 | 2026-12-19 | Proposed language, swarm and AI acceptance checks under §§1, 5 and 13 |
 | 2.2.0 | 2026-07-02 | §13 rewritten: Pinecone (never deployed, DEC-D17) replaced with file-based memory & writeback contract |
 | 2.1.0 | 2026-06-10 | Restored Perpetual Improvement System (§18) + clinical-era gates lost in v2 migration; added proactive subagent mandate (§19), confidence hard gate (§20), Problem Record convention (§21) |
 | 2.0.0 | 2026-05-18 | Added context management (§9), read-before-edit governance (§11), retry governance (§12), Pinecone integration (§13) |
@@ -996,7 +1003,7 @@ Individual repositories add their overrides in their own CLAUDE.md:
 
 ---
 
-**Canonical Source:** https://github.com/alexmclaren/orryx-standards/blob/main/CLAUDE.base.md
+**Canonical Source:** https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md
 **Maintained by:** Orryx Governance Team
 **Status:** ✅ Production Ready
 **Next Review:** 2026-06-18 (30 days)

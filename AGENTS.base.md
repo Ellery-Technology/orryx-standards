@@ -1,7 +1,7 @@
 # AGENTS.md - Agent Behavior Rules for Orryx Ecosystem
 
-**Version**: 1.0.0
-**Last Updated**: 2026-04-27
+**Version**: 1.1.0
+**Last Updated**: 2026-12-19
 **Applies To**: All Orryx products and Claude agents
 
 ---
@@ -43,6 +43,8 @@ Agents operating across Orryx products MUST:
 - Present multiple options when ambiguous
 - Document trade-offs
 - Reference existing patterns from orryx-knowledge
+- Link each requirement to its specification, owners, write scope, dependencies and test in the [delivery record](https://github.com/Ellery-Technology/orryx-standards/blob/main/templates/DELIVERY_REVIEW.md). Start independent swarms as soon as their inputs and permissions are ready.
+- For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
 
 ### Execution Agents
 **Purpose**: Implement approved plans
@@ -58,6 +60,8 @@ Agents operating across Orryx products MUST:
 
 **Rules**:
 - Check against orryx-standards
+- For a language change, verify the product decision, full-path comparison, parity, named maintainer, independent review and tested fallback. Reject Rattle dependencies in product code, ordinary CI or release decisions.
+- For changes to AI behaviour, verify the [AI acceptance checks](https://github.com/Ellery-Technology/orryx-standards/blob/main/decisions/ADR-STACK-004-ai-delivery.md#executable-acceptance) and an independent review of the exact candidate. Block prohibited effects and regressions. Distinguish local tests from production evidence.
 - Verify orryx-governance compliance
 - Flag security issues immediately
 - No rubber-stamping (genuine review required)
@@ -133,7 +137,7 @@ If agents discover conflicting patterns:
 - NO building code compliance claims
 
 ### Data Handling
-- No compliance restrictions (construction data not PHI)
+- Verify project ownership, permitted purpose, retention and reuse rights before processing source material.
 - Standard encryption practices
 - 7-year retention (Australian tax law)
 
@@ -143,9 +147,9 @@ If agents discover conflicting patterns:
 
 ### All Agents Must
 - Use error-core-python (RFC 7807 Problem Details)
-- Log errors to Sentry with full context
+- Log only authorised diagnostic metadata. Exclude secrets, prompts, source content and personal data from shared telemetry.
 - Never expose stack traces to end users
-- Retry with exponential backoff (max 3 retries)
+- Retry transient failures only within the applicable budget, with exponential backoff and at most three retries. Revalidate authority and reconcile ambiguous effects before retrying.
 
 ### Error Response Format
 ```json
@@ -325,7 +329,7 @@ Example: `feat(triora): add melanoma trial matching algorithm`
 ## Cost Consciousness
 
 ### AI/LLM Usage
-- Cache responses where appropriate
+- Reuse only authorised, current results within the approved scope and retention period. Honour revocation across caches and derived indexes.
 - Use smaller models when sufficient
 - Batch requests when possible
 - Monitor token usage

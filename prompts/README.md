@@ -9,7 +9,7 @@ re-propagate — do not let copies drift.
 | Fragment | Purpose | Canonical source |
 |---|---|---|
 | `reality-check.md` | Preamble that forces verification over assumption | `CLAUDE.base.md §0.4` |
-| `acceptance-criteria.md` | Scaffold for defining + verifying DONE | `CLAUDE.base.md §0.3`, §12 |
+| `acceptance-criteria.md` | Scaffold for defining + verifying DONE | `CLAUDE.base.md §0.3`, §15 |
 | `end-of-session.md` | End-of-session summary template | `CLAUDE.base.md §10.2` |
 
 Reference a fragment from a command or CLAUDE.md with a relative link, e.g.

@@ -1,8 +1,8 @@
 # STACK.md — Orryx Group Canonical Technology Stack
 
-**Version:** 1.0.0 (RATIFIED — both blocking ADRs closed)
-**Drafted:** 2026-06-10 · **Ratified:** 2026-06-10
-**Status:** Ratified. The Orryx product factory templates this stack; new products MUST conform or register a divergence with a convergence trigger. Both prior blockers are closed: ADR-STACK-001 (ECS Fargate canonical) and ADR-STACK-002 (engagement-delivery model).
+**Version:** 1.1.0 · 2026-12-19 · [REQUIRES HUMAN REVIEW]
+**Baseline:** 1.0.0 ratified 2026-06-10. ADR-STACK-001 and ADR-STACK-002 remain in force.
+**Status:** ADR-STACK-003 and ADR-STACK-004 take effect on human acceptance and merge. Products must follow the applicable standard or register an exception with a convergence trigger.
 **Authority:** Single source of truth for Orryx Group stack choices. Referenced from [CLAUDE.base.md](CLAUDE.base.md). Backed by ADRs in `decisions/`.
 
 > **✅ ADR-STACK-001 — ECS vs EKS (RESOLVED):** **ECS Fargate canonical.** The W0.3 investigation (git + live AWS) found the Pillarworks "EKS" was an undocumented out-of-band pivot, not a decision — EKS cluster stood up 2026-04-29 with zero commits, discovered 3 weeks later via kubectl recon; no workload needs Kubernetes. Pillarworks migrates EKS→ECS. The "147-day production EKS" counter-evidence dissolved on inspection.
@@ -20,7 +20,7 @@
 | **Backend** | **FastAPI, Python 3.11+** | Universal across all three products; strongest convergence point |
 | **Data** | **AWS RDS PostgreSQL** (+ ElastiCache Redis where caching/sessions needed) | Universal; `terraform/modules/aws-rds-postgres` exists |
 | **Workflow engine** | **Temporal** for product-critical durable workflows, **above a complexity threshold**; below it, a Postgres-backed job queue | Proven in Triora; but Temporal is heavy infra for a pre-MVP or small client engagement that may have no durable workflows. Threshold: stand up Temporal only when there are ≥2 multi-step workflows that must survive process restarts. Otherwise Postgres-queue. n8n for internal automation only |
-| **AI layer** | **Outcome-router abstraction** (`src/server/services/outcomeRouter.ts` / `outcomeService.js`, ADR-106). **Anthropic API primary** provider; **AWS Bedrock** for AU-data-residency workloads | Router is REAL working code (verified 2026-06-10: live `/api/outcomes/execute`, tested strategies). Default to latest Claude models (Opus/Sonnet/Haiku per outcome cost/speed/accuracy) |
+| **AI layer** | Outcome router with versioned adapters. Anthropic API is preferred by default and AWS Bedrock for Australian residency workloads, subject to eligibility. | Pin evaluated models and tool versions. Verify actual processing locations, terms and fallback eligibility for each use. A provider update requires [fresh evidence](decisions/ADR-STACK-004-ai-delivery.md). |
 | **CI/CD** | **GitHub Actions + OIDC** (no long-lived AWS keys in CI) | Pillarworks already migrated; OIDC removes the exact credential class behind the HA2 incident |
 | **IaC** | **Terraform** (`orryx-standards/terraform/modules/`) | Reusable ECS / RDS / S3-CloudFront modules; state backends codified (PR #115) |
 | **Agent layer** | Marketplace-consumer config (`extraKnownMarketplaces` + `enabledPlugins` in `.claude/settings.json`, sourced from `alexmclaren/orryx-knowledge`) + pointer `CLAUDE.md`/`AGENTS.md` (→ `CLAUDE.base.md`/`AGENTS.base.md`) + canonical secret `.gitignore` + `safety-hooks-base` | Single-source the agent operating system; products consume rather than copy |
@@ -43,6 +43,22 @@
 
 ---
 
+## Delivery review
+
+Use the [delivery record](templates/DELIVERY_REVIEW.md) to connect requirements, specifications, swarm ownership and acceptance tests. Apply [ADR-STACK-004](decisions/ADR-STACK-004-ai-delivery.md) to changes in AI behaviour, routes, retrieval, memory, tools or policy. Scope checks to affected work. Keep evidence with its owner.
+
+## Language review
+
+For every new service, major component change, product restart or recurring performance incident, record the choice in the owning design or roadmap. Review existing code at the next such event. A brief keep decision with a reason and revisit trigger is sufficient when the current stack meets the need. Routine fixes need no extra paperwork.
+
+| Choice | When it fits | Evidence required |
+|---|---|---|
+| Existing stack | Python/FastAPI for services, TypeScript/React for web, existing supported runtimes for established components | Identify the constraint and decision owner. Optimise the current path or reuse a maintained tool first. |
+| Rust component | A measured bottleneck or specific deployment constraint behind a bounded interface | Meet the [admission and rollback criteria](decisions/ADR-STACK-003-language-review.md#rust-admission) before shipping. A tool implemented in Rust does not by itself introduce a new product runtime. |
+| Rattle | Isolated, time-limited proof research on trusted, synthetic examples | Record the precise claim, assumptions and independent reproduction. Keep the compiler, inputs and outputs outside product code, regular CI, release decisions and untrusted-code verification. |
+
+Use the [decision form](templates/LANGUAGE_REVIEW.md) in the product's existing record. Shared guidance cannot relax stricter product, privacy or safety gates.
+
 ## Divergence Register
 
 Existing products predate ratification. Each divergence has a rationale and a **convergence trigger** (not just a passive review date — see objection from adversarial review: "opportunistic + no forced change = permanent two-stack reality, which defeats the one-stack goal").
@@ -60,10 +76,13 @@ Existing products predate ratification. Each divergence has a rationale and a **
 2. There is **no open "it's faster right now" escape hatch.** Client time pressure may justify a divergence, but it still needs a convergence trigger recorded here — otherwise consulting (inherently time-pressured) would legalize permanent divergence on every engagement.
 3. n8n/airflow may NOT sit on a product's critical path. Temporal (above the complexity threshold) or Postgres-queue (below it) there.
 4. Next.js requires a stated SSR/SEO need; default is Vite.
+5. Register a production Rust exception with a non-sensitive reference, rationale, accountable role and concrete return condition. Keep private evidence with the product. An experiment grants no production exception. Rattle deployment would require a new stack decision.
 
 ---
 
 ## Decision Records
+
+- [ADR-STACK-003 · Component language selection and proof research](decisions/ADR-STACK-003-language-review.md)
 
 Each canonical choice is (or will be) an ADR in `orryx-standards/decisions/` or the relevant repo's ADR folder:
 
