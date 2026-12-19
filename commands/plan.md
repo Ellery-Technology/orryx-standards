@@ -22,6 +22,7 @@ $ARGUMENTS
 6. **Chosen Approach**
    For a new service, substantial component change, product restart or repeated performance incident, record the language decision in the owning plan. Follow [STACK § Language review](https://github.com/Ellery-Technology/orryx-standards/blob/main/STACK.md#language-review). Retain the current stack when it meets the need. Rust needs whole-operation evidence and rollback. Rattle is limited to isolated research with trusted synthetic fixtures.
 7. **Step-by-Step Execution Plan**
+   Link the [delivery record](https://github.com/Ellery-Technology/orryx-standards/blob/main/templates/DELIVERY_REVIEW.md). For each requirement name the specification, owner, authorised scope, dependencies, acceptance test and reviewer. Start independent swarms when their inputs are ready.
 8. **Risks**
 9. **Acceptance Criteria** — how DONE is proven and verified (§0.3)
 10. **Autonomy Level (L0–L3)** — default L2 (§2)

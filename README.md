@@ -4,6 +4,8 @@
 
 [Language review](STACK.md#language-review) applies to new services, major changes, product restarts and recurring performance incidents. Use the [decision form](templates/LANGUAGE_REVIEW.md) in the owning project. [ADR-STACK-003](decisions/ADR-STACK-003-language-review.md) explains how to evaluate a Rust component and keep Rattle experiments separate.
 
+[Delivery review](STACK.md#delivery-review) links each requirement to a specification, authorised swarm and independent evidence. For changed AI behaviour use [ADR-STACK-004](decisions/ADR-STACK-004-ai-delivery.md) and its [offline score check](decisions/ADR-STACK-004-ai-delivery.md#portable-score-check).
+
 This repository contains the master standards, templates, and modules for the Orryx AI-native operating system.
 
 ## Purpose

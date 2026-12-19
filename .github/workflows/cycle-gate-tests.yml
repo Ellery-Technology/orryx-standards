@@ -24,11 +24,17 @@ on:
     branches: [main]
     paths:
       - 'scripts/cycle/**'
+      - 'scripts/check-ai-evidence*.mjs'
+      - 'scripts/verify-ai-results.mjs'
+      - 'decisions/ADR-STACK-004-ai-delivery.md'
       - '.github/workflows/cycle-gate-tests.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/cycle/**'
+      - 'scripts/check-ai-evidence*.mjs'
+      - 'scripts/verify-ai-results.mjs'
+      - 'decisions/ADR-STACK-004-ai-delivery.md'
       - '.github/workflows/cycle-gate-tests.yml'
   workflow_dispatch:
 
@@ -42,6 +48,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check the AI evidence contract against synthetic cases
+        run: |
+          node --check scripts/verify-ai-results.mjs
+          node --test scripts/check-ai-evidence.test.mjs
 
       - name: Parse-check every cycle script
         shell: pwsh

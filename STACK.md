@@ -2,7 +2,7 @@
 
 **Version:** 1.1.0 · 2026-12-19 · [REQUIRES HUMAN REVIEW]
 **Baseline:** 1.0.0 ratified 2026-06-10. ADR-STACK-001 and ADR-STACK-002 remain in force.
-**Status:** The language amendment in ADR-STACK-003 takes effect on human acceptance and merge. Products must follow the applicable standard or register an exception with a convergence trigger.
+**Status:** ADR-STACK-003 and ADR-STACK-004 take effect on human acceptance and merge. Products must follow the applicable standard or register an exception with a convergence trigger.
 **Authority:** Single source of truth for Orryx Group stack choices. Referenced from [CLAUDE.base.md](CLAUDE.base.md). Backed by ADRs in `decisions/`.
 
 > **✅ ADR-STACK-001 — ECS vs EKS (RESOLVED):** **ECS Fargate canonical.** The W0.3 investigation (git + live AWS) found the Pillarworks "EKS" was an undocumented out-of-band pivot, not a decision — EKS cluster stood up 2026-04-29 with zero commits, discovered 3 weeks later via kubectl recon; no workload needs Kubernetes. Pillarworks migrates EKS→ECS. The "147-day production EKS" counter-evidence dissolved on inspection.
@@ -20,7 +20,7 @@
 | **Backend** | **FastAPI, Python 3.11+** | Universal across all three products; strongest convergence point |
 | **Data** | **AWS RDS PostgreSQL** (+ ElastiCache Redis where caching/sessions needed) | Universal; `terraform/modules/aws-rds-postgres` exists |
 | **Workflow engine** | **Temporal** for product-critical durable workflows, **above a complexity threshold**; below it, a Postgres-backed job queue | Proven in Triora; but Temporal is heavy infra for a pre-MVP or small client engagement that may have no durable workflows. Threshold: stand up Temporal only when there are ≥2 multi-step workflows that must survive process restarts. Otherwise Postgres-queue. n8n for internal automation only |
-| **AI layer** | **Outcome-router abstraction** (`src/server/services/outcomeRouter.ts` / `outcomeService.js`, ADR-106). **Anthropic API primary** provider; **AWS Bedrock** for AU-data-residency workloads | Router is REAL working code (verified 2026-06-10: live `/api/outcomes/execute`, tested strategies). Default to latest Claude models (Opus/Sonnet/Haiku per outcome cost/speed/accuracy) |
+| **AI layer** | Outcome router with versioned adapters. Anthropic API is preferred by default and AWS Bedrock for Australian residency workloads, subject to eligibility. | Pin evaluated models and tool versions. Verify actual processing locations, terms and fallback eligibility for each use. A provider update requires [fresh evidence](decisions/ADR-STACK-004-ai-delivery.md). |
 | **CI/CD** | **GitHub Actions + OIDC** (no long-lived AWS keys in CI) | Pillarworks already migrated; OIDC removes the exact credential class behind the HA2 incident |
 | **IaC** | **Terraform** (`orryx-standards/terraform/modules/`) | Reusable ECS / RDS / S3-CloudFront modules; state backends codified (PR #115) |
 | **Agent layer** | Marketplace-consumer config (`extraKnownMarketplaces` + `enabledPlugins` in `.claude/settings.json`, sourced from `alexmclaren/orryx-knowledge`) + pointer `CLAUDE.md`/`AGENTS.md` (→ `CLAUDE.base.md`/`AGENTS.base.md`) + canonical secret `.gitignore` + `safety-hooks-base` | Single-source the agent operating system; products consume rather than copy |
@@ -42,6 +42,10 @@
 ```
 
 ---
+
+## Delivery review
+
+Use the [delivery record](templates/DELIVERY_REVIEW.md) to connect requirements, specifications, swarm ownership and acceptance tests. Apply [ADR-STACK-004](decisions/ADR-STACK-004-ai-delivery.md) to changes in AI behaviour, routes, retrieval, memory, tools or policy. Scope checks to affected work. Keep evidence with its owner.
 
 ## Language review
 
