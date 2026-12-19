@@ -25,6 +25,13 @@ on:
     paths:
       - 'scripts/cycle/**'
       - 'scripts/check-ai-evidence*.mjs'
+      - 'scripts/check-guide-links.test.mjs'
+      - 'scripts/propagate-harness.ps1'
+      - 'CLAUDE*.md'
+      - 'commands/verify.md'
+      - 'prompts/*.md'
+      - 'docs/CLAUDE_MD_RESTRUCTURING_GUIDE.md'
+      - 'templates/CLAUDE.override.template.md'
       - 'scripts/verify-ai-results.mjs'
       - 'decisions/ADR-STACK-004-ai-delivery.md'
       - '.github/workflows/cycle-gate-tests.yml'
@@ -33,6 +40,13 @@ on:
     paths:
       - 'scripts/cycle/**'
       - 'scripts/check-ai-evidence*.mjs'
+      - 'scripts/check-guide-links.test.mjs'
+      - 'scripts/propagate-harness.ps1'
+      - 'CLAUDE*.md'
+      - 'commands/verify.md'
+      - 'prompts/*.md'
+      - 'docs/CLAUDE_MD_RESTRUCTURING_GUIDE.md'
+      - 'templates/CLAUDE.override.template.md'
       - 'scripts/verify-ai-results.mjs'
       - 'decisions/ADR-STACK-004-ai-delivery.md'
       - '.github/workflows/cycle-gate-tests.yml'
@@ -53,6 +67,7 @@ jobs:
         run: |
           node --check scripts/verify-ai-results.mjs
           node --test scripts/check-ai-evidence.test.mjs
+          node --test scripts/check-guide-links.test.mjs
 
       - name: Parse-check every cycle script
         shell: pwsh

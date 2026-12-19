@@ -10,8 +10,8 @@
         * existing -> PREPEND a canonical-pointer header (once; sentinel-guarded),
                       never overwriting the repo's own content.
     - Copies the shared commands (loop, plan, verify, review) into
-      <repo>/.claude/commands/, skipping any file that already exists
-      (no-clobber; reported as 'conflict').
+      <repo>/.claude/commands/, preserving every existing command.
+      The report distinguishes matching copies from overrides that need review.
   Writes scripts/propagation-report.md classifying every repo.
 
   DRY-RUN IS THE DEFAULT. Pass -Apply to make changes. Nothing is committed or
@@ -43,7 +43,7 @@ $SENTINEL = '<!-- orryx-harness-pointer:v1 -->'
 # --- Canonical pointer header prepended to EXISTING full CLAUDE.md files ---
 $POINTER_HEADER = @"
 $SENTINEL
-> **Canonical execution protocol:** [CLAUDE.base.md in orryx-standards](https://github.com/alexmclaren/orryx-standards/blob/main/CLAUDE.base.md)
+> **Canonical execution protocol:** [CLAUDE.base.md in orryx-standards](https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md)
 > Read that first. The content below is this repository's specific overrides and context.
 > Shared slash commands (/loop, /plan, /verify, /review) live in .claude/commands/.
 
@@ -107,7 +107,11 @@ foreach ($name in $targets) {
     else {
         $head = Get-Content $claudeMd -TotalCount 5 -ErrorAction SilentlyContinue
         if ($head -match [regex]::Escape($SENTINEL)) {
-            $claudeStatus = 'skipped (already pointed)'
+            $claudeStatus = if ($head -match [regex]::Escape('https://github.com/Ellery-Technology/orryx-standards/blob/main/CLAUDE.base.md')) {
+                'skipped (already pointed)'
+            } else {
+                'review existing pointer (preserved)'
+            }
         }
         else {
             $claudeStatus = 'updated (header prepended)'
@@ -127,18 +131,25 @@ foreach ($name in $targets) {
     }
     else {
         $cmdDir = Join-Path $repoPath '.claude\commands'
-        $added = @(); $conflict = @()
+        $added = @(); $conflict = @(); $matched = @()
         if ($Apply -and -not (Test-Path $cmdDir)) { New-Item -ItemType Directory -Path $cmdDir -Force | Out-Null }
         foreach ($cmd in $sharedCommands) {
             $dest = Join-Path $cmdDir $cmd
             if (Test-Path $dest) {
-                $conflict += $cmd            # no-clobber: never overwrite a repo's own command
+                $source = Join-Path $commandsSrc $cmd
+                if ((Test-Path -LiteralPath $dest -PathType Leaf) -and
+                    ((Get-FileHash -LiteralPath $dest).Hash -eq (Get-FileHash -LiteralPath $source).Hash)) {
+                    $matched += $cmd
+                } else {
+                    $conflict += $cmd  # Preserve stricter local rules and review differences.
+                }
             } else {
                 $added += $cmd
                 if ($Apply) { Copy-Item (Join-Path $commandsSrc $cmd) $dest -Force }
             }
         }
         $cmdSummary = "add:[$($added -join ',')]"
+        if ($matched.Count) { $cmdSummary += " matched:[$($matched -join ',')]" }
         if ($conflict.Count) { $cmdSummary += " conflict:[$($conflict -join ',')]" }
     }
 

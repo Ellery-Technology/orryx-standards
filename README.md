@@ -52,7 +52,7 @@ Add orryx-standards as a submodule to your product repo:
 
 ```bash
 cd /path/to/your/product
-git submodule add https://github.com/alexmclaren/orryx-standards.git .orryx-standards
+git submodule add https://github.com/Ellery-Technology/orryx-standards.git .orryx-standards
 git submodule update --init --recursive
 ```
 
@@ -202,7 +202,7 @@ This repository is the source of truth. All products MUST sync weekly via:
 ## Support
 
 Questions or clarifications?
-- **Issues**: github.com/alexmclaren/orryx-standards/issues
+- **Issues**: github.com/Ellery-Technology/orryx-standards/issues
 - **Email**: engineering@orryx.dev
 
 ---

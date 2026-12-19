@@ -6,7 +6,7 @@ argument-hint: "[what to verify]"
 # /verify — production-reality verification
 
 Prove a change actually works by exercising the **real system** (§0.4), not by
-re-reading the diff. Honors `CLAUDE.base.md §12 Definition of Done`.
+re-reading the diff. Honors `CLAUDE.base.md §15 Definition of Done`.
 
 ## What to verify
 
@@ -26,4 +26,4 @@ $ARGUMENTS
    Do not declare DONE on assumptions.
 
 For app-level "run it and show me it works", prefer the `verify` / `run` global
-skills. This command is the repo-local guarantee that §12 is met before claiming done.
+skills. This command is the repo-local guarantee that §15 is met before claiming done.
